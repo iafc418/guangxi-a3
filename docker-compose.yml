@@ -1,0 +1,32 @@
+services:
+  gx-a3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: guangxi-a3:latest
+    container_name: guangxi-a3
+    ports:
+      - "${PORT:-8787}:8787"
+    environment:
+      PORT: 8787
+      HOST: 0.0.0.0
+      TURN_TIMEOUT_MS: ${TURN_TIMEOUT_MS:-30000}
+      ROOM_TTL_MS: ${ROOM_TTL_MS:-1800000}
+      SQLITE_PATH: /repo/data/gx-a3.sqlite
+      WEB_DIST: /repo/apps/web/dist
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-10000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-30}
+      GX_A3_ALLOW_CLIENT_SEED: "0"
+    volumes:
+      - gx-a3-data:/repo/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  gx-a3-data:

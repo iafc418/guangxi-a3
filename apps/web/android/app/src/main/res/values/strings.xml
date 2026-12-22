@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">广西烟三v0.1.10</string>
+    <string name="title_activity_main">广西烟三v0.1.10</string>
+    <string name="package_name">cn.gxa3.poker</string>
+    <string name="custom_url_scheme">cn.gxa3.poker</string>
+</resources>

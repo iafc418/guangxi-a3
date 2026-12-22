@@ -1,0 +1,28 @@
+{
+  "name": "guangxi-a3",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "广西♠A♠3 — 4人实时联机扑克游戏（规则引擎 + 服务端 + Web 前端）",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c green,cyan \"pnpm --filter @gx-a3/server dev\" \"pnpm --filter @gx-a3/web dev\"",
+    "build": "pnpm --filter @gx-a3/web build",
+    "start": "pnpm --filter @gx-a3/server start",
+    "test": "pnpm --filter @gx-a3/rules test && pnpm --filter @gx-a3/server test && pnpm test:client",
+    "test:client": "node --import tsx --test apps/web/test/endpoint.test.ts apps/web/test/qr.test.ts apps/web/test/handGesture.test.ts apps/web/test/cardCounter.test.ts apps/web/test/playSelection.test.ts",
+    "typecheck": "pnpm -r typecheck",
+    "e2e": "tsx scripts/e2e-4clients.ts",
+    "android:sync": "pnpm --filter @gx-a3/web android:sync",
+    "android:debug": "pnpm --filter @gx-a3/web android:debug",
+    "android:release": "pnpm --filter @gx-a3/web android:release"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "socket.io-client": "^4.8.4"
+  }
+}

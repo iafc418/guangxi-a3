@@ -1,0 +1,14 @@
+# 依赖与构建产物
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+
+# 环境与数据
+.env
+.env.local
+data/
+
+# 文档与脚本不进入镜像也不需要
+docs
+*.md
+.git

@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.env
+.env.local
+data/*.sqlite
+data/*.sqlite-*
+data/*.sqlite-wal
+data/*.sqlite-shm
+*.log
+.DS_Store
+
+# Local game data, credentials and Android signing material
+*.sqlite
+*.sqlite-*
+*.db
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+local.properties
+google-services.json
+
+# Retain only the current installable build linked in README.
+*.apk
+*.aab
+!/广西烟三v0.1.10-记牌器与自由拖牌版.apk

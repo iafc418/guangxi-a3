@@ -1,0 +1,55 @@
+/* Portrait-locked table. The only browser fallback is a compact, non-overlapping hint;
+   no transform or CSS rotation of the game page is used. HandStrip owns hand geometry. */
+
+.table-page .orientation-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-self: center;
+  gap: 4px 6px;
+  max-width: min(92vw, 440px);
+  margin: 2px auto;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: #10261ef5;
+  color: #ffe9ad;
+  border: 1px solid #f5c54299;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 2px 8px #0004;
+  flex: none;
+}
+.table-page .orientation-hint .orientation-hint-btn {
+  min-width: 36px;
+  min-height: 30px;
+  padding: 2px 8px;
+  font-size: 12px;
+  flex: none;
+}
+
+/* Rotated browser layout: keep the mounted portrait tree usable when orientation.lock fails.
+   The user must turn the phone back; native Android never renders this branch. */
+@media (orientation: landscape) and (max-width: 980px), (orientation: landscape) and (max-height: 540px) {
+  .app.is-playing .table-page { overflow: hidden; }
+  .table-page .table-top { margin: 0 0 2px; gap: 3px; }
+  .table-page .top-actions .btn.small { min-height: 32px; padding: 2px 7px; }
+  .table-page .table-area {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 4px; padding: 4px;
+  }
+  .table-page .seats-ring { width: 100%; gap: 2px; }
+  .table-page .seats-ring .player-seat { padding: 2px 3px; font-size: 11px; }
+  .table-page .seats-ring .player-meta { font-size: 10px; }
+  .table-page .last-play .playing-card.static { width: 32px; height: 45px; }
+  .table-page .my-seat-area { min-height: 0; overflow: hidden; justify-content: center; }
+  .table-page .bottom .player-info > span { font-size: 12px; }
+  .table-page .bottom .hand-tools .btn { min-height: 30px; padding: 2px 6px; font-size: 11px; }
+  .table-page .mobile-action-bar .actions .btn { min-height: 38px; font-size: 13px; }
+  .table-page .mobile-action-bar > .hint-text { font-size: 11px; }
+  .table-page .mobile-action-bar { min-height: 55px; }
+  .table-page .bottom .hand-tools .btn { min-height: 30px; }
+  .table-page .chat-open .chat-panel { height: 48dvh; }
+}

@@ -1,0 +1,224 @@
+/* Portrait three-layer table. Hand geometry lives in HandStrip.tsx / hand-strip.css. */
+.table-page { min-width: 0; }
+.table-page .table-field { display: contents; }
+.table-page .table-top,
+.table-page .room-meta,
+.table-page .top-actions,
+.table-page .table-room-line,
+.table-page .table-status-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.table-page .table-top { justify-content: space-between; margin-bottom: 6px; }
+.table-page .table-status-line strong { color: #ffe399; }
+.table-page .table-link-state.ok { color: #9ee9c5; }
+.table-page .table-link-state.bad { color: #ffb6a9; }
+.table-page .table-chat { display: inline-flex; align-items: center; justify-content: center; }
+.table-page .table-detail { display: none; }
+.table-page .side-content { display: grid; gap: 10px; min-width: 0; }
+.table-page .side-panel.chat-open { flex-direction: row; }
+/* The chat sheet is an overlay on phones; landscape rules below keep it reachable too. */
+.table-page .seat-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.table-page button, .table-page .chat-input input { min-width: 48px; min-height: 48px; }
+.table-page .chat-input input { flex: 1 1 0; font-size: 16px; }
+.table-page .collapse-sheet { display: block; margin: 0 0 4px auto; }
+.table-page .modal { overflow-wrap: anywhere; overscroll-behavior: contain; }
+.table-page .modal-hand { flex-wrap: wrap; gap: 16px 4px; padding: 18px 2px 6px; }
+.table-page .modal .played-cards { padding-top: 16px; }
+.table-page .hand-tools { display: flex; align-items: center; gap: 4px; flex: none; }
+.table-page .hand-tools .btn { padding: 3px 7px; font-size: 12px; min-height: 34px; white-space: nowrap; }
+.table-page .hand-tools .btn[aria-pressed=true] { color: #15241b; background: #ffd562; }
+.table-page .seat-score { color: #ffdc85; }
+.table-page .ranks-table { table-layout: fixed; }
+.table-page .ranks-table :is(th,td) { padding: 7px 2px; font-size: clamp(12px, 3.6vw, 15px); }
+
+/* Toast is an in-flow top layer of the table, beneath the header and never over the hand. */
+.table-page > .table-toast {
+  position: fixed; left: 50%; top: 30%; transform: translateX(-50%); z-index: 81;
+  width: max-content; max-width: min(92vw, 440px); min-height: 32px;
+  padding: 6px 14px; border-radius: 14px;
+  background: #10261ef5; color: #ffe9ad; border: 1px solid #f5c54299;
+  font-size: clamp(12px, 3.5vw, 15px); line-height: 1.35; text-align: center;
+  overflow-wrap: anywhere; pointer-events: none;
+  box-shadow: 0 3px 12px #0005;
+}
+
+/* Compact portrait defaults, also usable on short landscape screens before orientation rules. */
+.table-page .table-layout { display: block; min-height: 0; }
+.table-page .table-area {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  min-height: 0; padding: 5px; gap: 4px; border-radius: 14px; border-width: 1px;
+}
+.table-page .table-field {
+  display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
+  gap: 4px;
+}
+.table-page .table-field > * { flex-shrink: 0; }
+.table-page .side-panel:not(.chat-open) { display: none; }
+.table-page .side-panel.chat-open {
+  display: flex; position: fixed; inset: 0; z-index: 50; padding: env(safe-area-inset-top, 0px) 0 0;
+  align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.6);
+  overflow-y: auto;
+}
+.table-page .side-panel.chat-open > .side-content {
+  width: 100%; max-width: none; background: #10261e; border: 1px solid #ffffff25;
+  border-radius: 18px 18px 0 0; padding: 10px max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 8px;
+}
+.table-page .chat-open .chat-panel { height: clamp(168px, 44vh, 400px); }
+.table-page .spectator-banner { padding: 3px; font-size: 12px; overflow-wrap: anywhere; }
+
+/* Layer 1: three opponents + central current play. */
+.table-page .seats-ring {
+  flex: 1 1 auto; width: min(100%, 640px); align-self: center; align-items: center;
+  display: grid; gap: 4px; min-height: 0;
+  grid-template-columns: clamp(64px, 20vw, 112px) minmax(0, 1fr) clamp(64px, 20vw, 112px);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.55fr);
+  padding-bottom: min(9vh, 80px);
+  grid-template-areas: '. top .' 'left center right';
+}
+.table-page .ring-top { grid-area: top; }
+.table-page .ring-left { grid-area: left; }
+.table-page .ring-right { grid-area: right; }
+.table-page .seats-ring > div, .table-page .seats-ring .player-info { min-width: 0; }
+.table-page .seats-ring .player-seat {
+  padding: 4px 5px; font-size: 12px; gap: 2px; height: auto;
+  background: rgba(0, 0, 0, 0.2); border: 1px solid #ffffff25; border-radius: 10px;
+}
+.table-page .seats-ring .player-seat.turn {
+  border-color: #ffd562; background: #574716; box-shadow: inset 0 0 0 1px #ffd562;
+}
+.table-page .player-name, .table-page .player-meta { display: flex; gap: 2px 4px; flex-wrap: wrap; align-items: center; }
+.table-page .seats-ring .player-name { justify-content: center; }
+.table-page .seats-ring .player-name .seat-title { max-width: 100%; font-size: clamp(12px, 3.4vw, 15px); }
+.table-page .seats-ring .player-meta { justify-content: center; color: #e7e8dc; font-size: clamp(10px, 2.9vw, 12px); line-height: 1.2; }
+.table-page .seats-ring .player-meta .tag { color: #ffde8e; font-weight: 700; }
+.table-page .seats-ring .player-meta > span:empty { display: none; }
+.table-page .seats-ring .center-area {
+  grid-area: center; min-height: 0; min-width: 0; gap: 2px; justify-content: center; align-content: center;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.table-page .last-play-area { min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.table-page .last-play { width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.table-page .last-play-label { max-width: 100%; font-size: clamp(11px, 3vw, 13px); line-height: 1.25; overflow-wrap: anywhere; }
+.table-page .last-play .played-cards {
+  width: 100%; display: flex; flex-wrap: nowrap; justify-content: center; gap: 2px; min-width: 0;
+}
+.table-page .last-play .playing-card.static {
+  width: min(clamp(30px, 9vw, 44px), calc((100% - 8px) / 5)); height: clamp(42px, 12vw, 61px); border-radius: 5px;
+}
+.table-page .last-play .playing-card .rank { font-size: clamp(14px, 4.1vw, 19px); }
+.table-page .last-play .playing-card .suit { font-size: clamp(12px, 3.5vw, 16px); }
+.table-page .deal-center { color: #ffe9a8; font-size: clamp(12px, 3.5vw, 15px); }
+.table-page .borrow-wind {
+  max-width: 100%; padding: 2px 6px; font-size: 11px; line-height: 1.3;
+  border-radius: 6px; overflow-wrap: anywhere;
+}
+
+/* Layer 2: own seat information + compact tools + hand component. */
+.table-page .my-seat-area { display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 0; }
+.table-page .my-seat-area .player-seat.bottom {
+  padding: 4px 0; gap: 2px; font-size: 13px; background: transparent;
+  border: 0; box-shadow: none; min-height: 0;
+}
+.table-page .bottom .player-info {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: nowrap; min-width: 0;
+}
+.table-page .bottom .player-info > span { min-width: 0; font-weight: 600; color: #ffde8e; overflow-wrap: anywhere; }
+.table-page .bottom .hand-tools .btn { min-height: 34px; padding: 3px 7px; font-size: 12px; }
+.table-page .bottom .my-hand { min-width: 0; max-width: 100%; }
+
+/* Layer 3: single hint line + two equal action buttons, above the safe area. */
+.table-page .mobile-action-bar {
+  position: static; margin-top: 2px; padding: 0; border: 0; background: transparent; backdrop-filter: none;
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  min-height: 69px; flex: none;
+}
+.table-page .mobile-action-bar > .hint-text {
+  margin: 0; padding: 0 4px; min-height: 0; width: 100%;
+  font-size: clamp(12px, 3.4vw, 14px); line-height: 1.3; text-align: center;
+  overflow-wrap: anywhere;
+}
+.table-page .mobile-action-bar .actions { width: 100%; gap: 6px; flex-wrap: nowrap; }
+.table-page .mobile-action-bar .actions > .muted { display: none; }
+.table-page .mobile-action-bar .actions .btn {
+  flex: 1 1 0; min-width: 0; min-height: 48px; margin: 0; padding: 4px;
+  border-radius: 12px; font-size: clamp(15px, 4vw, 17px);
+}
+.table-page .mobile-action-bar .actions .btn:nth-child(3) { flex: 0 0 auto; font-size: 13px; }
+
+/* Other tables in the same scope keep tappable controls and bottom sheets. */
+.table-page .modal-backdrop.bottom-sheet { align-items: flex-end; padding: env(safe-area-inset-top) 0 0; }
+.table-page .bottom-sheet .modal {
+  max-height: 94vh; max-height: min(94dvh, 100%); border-radius: 18px 18px 0 0;
+  padding: 10px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.table-page .chat-open .chat-panel { height: clamp(168px, 44vh, 400px); }
+.table-page .modal .btn-row { position: sticky; bottom: 0; background: #10261e; padding-block: 4px; }
+
+@media (max-width: 980px), (max-height: 540px) {
+  .app.is-playing .table-page {
+    position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
+    padding: env(safe-area-inset-top) max(5px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom)) max(5px, env(safe-area-inset-left));
+    display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
+    background: #063421; isolation: isolate; overflow: hidden;
+  }
+  .table-page .table-top { flex-wrap: nowrap; gap: 4px; margin: 2px 0 4px; }
+  .table-page .room-meta { width: auto; display: flex; flex-wrap: nowrap; gap: 6px; font-size: clamp(12px, 3.4vw, 14px); }
+  .table-page .room-meta > div { flex-wrap: nowrap; }
+  .table-page .table-status-line { background: #ffffff10; border-radius: 12px; padding: 2px 6px; color: #ffe3a0; font-variant-numeric: tabular-nums; }
+  .table-page .table-area { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .table-page .seats-ring .player-seat:not(.turn) { background: #0e4b3a; border-color: #75c8a565; }
+  .table-page .seats-ring .player-seat.turn { background: #604215; border-color: #ffd562; color: #fff4ca; box-shadow: inset 0 0 0 1px #ffd562; }
+  .table-page .last-play-label, .table-page .mobile-action-bar > .hint-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html:has(.app.is-playing), body:has(.app.is-playing) { overscroll-behavior: none; }
+  .table-page .room-meta .room-code { letter-spacing: 1px; font-size: 14px; white-space: nowrap; }
+  .table-page .table-room-line, .table-page .table-status-line { gap: 2px 5px; line-height: 1.4; white-space: nowrap; }
+  .table-page .table-status-line .countdown { font-size: 14px; }
+  .table-page .top-actions { flex: none; flex-wrap: nowrap; gap: 4px; }
+  .table-page .top-actions .btn.small { min-width: 42px; min-height: clamp(36px, 5vh, 44px); padding: 4px 7px; font-size: 13px; }
+  .table-page .table-layout { height: 100%; min-height: 0; overflow: hidden; }
+  .table-page .table-area { height: 100%; min-width: 0; overflow: hidden; }
+  .table-page .seats-ring { min-height: 0; }
+  .table-page .my-seat-area { max-width: 100%; }
+  .table-page .bottom .player-info > span { font-size: 13px; }
+  .table-page .bottom .hand-tools .btn { min-height: clamp(32px, 4.5vh, 38px); }
+  @media (max-width: 359px) {
+    .table-page .seats-ring { grid-template-columns: 60px minmax(0, 1fr) 60px; gap: 2px; }
+    .table-page .seats-ring .player-seat { padding: 3px; }
+  }
+}
+
+/* Keep turn markers outside the central five-card lane and the touchable hand. */
+.table-page .seats-ring .player-seat {
+  padding: 8px 3px; border-radius: 14px; position: relative; overflow: visible;
+}
+.table-page .ring-top { justify-self: center; width: min(100%, 136px); }
+.table-page .seats-ring .player-name .seat-title { font-size: clamp(14px, 3.8vw, 17px); font-weight: 700; }
+.table-page .seats-ring .player-meta .tag { font-size: 13px; background: none; color: #aff0cf; }
+.table-page .seats-ring .turn .player-meta .tag { color: #ffdf82; }
+.table-page .player-seat .turn-arrow {
+  width: 34px; height: 34px; position: absolute; left: 50%; bottom: calc(100% + 6px);
+  transform: translateX(-50%) rotate(180deg); pointer-events: none;
+  filter: drop-shadow(0 2px 3px #001f18aa);
+}
+.table-page .player-seat.top .turn-arrow { top: calc(100% + 6px); bottom: auto; transform: translateX(-50%); }
+.table-page .player-seat.left .turn-arrow { left: 80%; transform: translateX(-50%) rotate(210deg); }
+.table-page .player-seat.right .turn-arrow { left: 20%; transform: translateX(-50%) rotate(150deg); }
+.table-page .player-seat.bottom.turn .player-info > span:first-child {
+  background: #ffda68; color: #21311f; font-weight: 800; border-radius: 14px; padding: 4px 8px;
+}
+.table-page .player-seat.bottom .turn-arrow { left: 60px; bottom: 100%; }
+@media (max-height: 540px) {
+  .table-page .player-seat .turn-arrow { width: 20px; height: 20px; }
+  .table-page .player-seat.top .turn-arrow { bottom: auto; top: 50%; left: -13px; transform: translate(-50%,-50%) rotate(90deg); }
+}
+
+/* Browser users may rotate into landscape without a lockable sensor. */
+@media (orientation: landscape) and (max-width: 980px), (orientation: landscape) and (max-height: 540px) {
+  .table-page .table-area { grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr); grid-template-rows: minmax(0, 1fr); }
+  .table-page .my-seat-area { justify-content: center; min-height: 0; overflow: hidden; }
+  .table-page .seats-ring { grid-template-columns: clamp(54px, 14vw, 90px) minmax(0, 1fr) clamp(54px, 14vw, 90px); }
+  .table-page .seats-ring .player-seat { padding: 2px 3px; }
+  .table-page .last-play .playing-card.static { width: 32px; height: 45px; }
+  .table-page .mobile-action-bar .actions .btn { min-height: 38px; }
+}

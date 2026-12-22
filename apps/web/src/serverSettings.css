@@ -1,0 +1,29 @@
+.card.gx-server {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 14px;
+  max-width: 540px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.gx-server video { width: 100%; max-height: 52dvh; object-fit: contain; background: #071810; border-radius: 12px; }
+.gx-server input { min-width: 0; width: 100%; }
+.gx-server .btn-row { flex-wrap: wrap; }
+.gx-server .btn-row .btn { flex: 1 0 auto; }
+.gx-server p { margin: 0; overflow-wrap: anywhere; }
+.gx-server [role="status"] { color: #ffdd89; }
+.gx-server select { padding: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: #082a29; font: inherit; }
+.gx-server h2, .narrow h2 { color: var(--gold); margin: 0; }
+.gx-server .field { font-size: 15px; }
+.gx-server video { max-height: 47dvh; }
+.card.gx-server { background: #062c2fef; border-color: var(--brass); border-radius: 20px; box-shadow: 0 12px 40px #031c1e66; }
+.gx-server .btn { min-height: 48px; }
+
+.gx-server h2 .glyph { margin-right: 8px; }
+.gx-server .network-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.gx-server .network-row .btn { font-size: 14px; min-height: 41px; padding-inline: 12px; }
+.gx-server.host-settings p { font-size: 14px; line-height: 1.6; }
+@media (max-height: 680px) {
+  .card.gx-server { gap: 10px; padding: 15px; }
+  .gx-server .btn { min-height: 44px; }
+}

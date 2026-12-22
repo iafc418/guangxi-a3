@@ -1,0 +1,30 @@
+.table-page .my-hand.hand-strip {
+  --face:clamp(44px,12vw,64px);
+  display:flex; flex-flow:row nowrap; gap:0; width:100%; min-width:0; justify-content:center;
+  margin:0; padding:17px 1px 4px; overflow:clip; isolation:isolate; touch-action:none;
+  overscroll-behavior:none; user-select:none; -webkit-touch-callout:none;
+}
+.table-page .hand-strip button.playing-card {
+  flex:0 0 var(--face); width:var(--face); min-width:0; height:calc(var(--face) * 1.48);
+  align-items:flex-start; justify-content:flex-start; padding:5px 0 0 2px;
+  transform:translate3d(0,0,0); transition:none;
+  will-change:transform; touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+.table-page .hand-strip button + button { margin-left:min(0px,calc((100% - var(--face) - 1px) / var(--gaps) - var(--face))); }
+.table-page .hand-strip button :is(.rank,.suit) { width:18px; white-space:nowrap; font:bold clamp(14px,3.9vw,16px)/1.1 Arial,sans-serif; letter-spacing:-.7px; text-align:center; pointer-events:none; }
+.table-page .hand-strip:not(.tracking) button[aria-pressed=true], .table-page .hand-strip button.preview {
+  transform:translate3d(0,-14px,0); background:#fff2bf; border-color:#dfaa37;
+}
+.table-page .hand-strip:not(.sorting):not(.tracking) button.playing-card { transition:transform 110ms ease-out; }
+.table-page .hand-strip.tracking button.playing-card { transition:none; animation:none; }
+.table-page .hand-strip button.moving { z-index:30; }
+@media(prefers-reduced-motion:reduce) { .table-page .hand-strip button.playing-card { transition:none; animation:none; } }
+
+.table-page .hand-strip.tracking button.playing-card.moving {
+  cursor: grabbing; border-color: #f3bc49; box-shadow: 0 3px 11px #03212369, inset 0 0 0 2px #ffbb44;
+  background: linear-gradient(155deg,#fffff9,#ffe8a8);
+}
+.table-page .hand-strip button[data-protected] { background: #b6c6c4; color: #526763; }
+.table-page .modal .hand-strip { --face:clamp(40px,11vw,58px); }
+.table-page .modal .hand-strip button.playing-card { padding-left: 0; }
+.table-page .modal .hand-strip button.playing-card :is(.rank,.suit) { font-size: clamp(12px,3.8vw,17px); width: clamp(13px,4.3vw,18px); }

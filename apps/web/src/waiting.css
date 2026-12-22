@@ -1,0 +1,117 @@
+/* Shared seat markers use the seat index, independent of the player's hidden role. */
+.player-avatar {
+  --size: 42px; --tint: #ffc772; --base: #c17028;
+  display: inline-grid; place-items: center; flex-shrink: 0; width: var(--size); height: var(--size);
+  border-radius: 50%; border: 1.5px solid #ffebbfb5;
+  background: linear-gradient(160deg,var(--tint),var(--base)); box-shadow: 0 3px 9px #011c1d66, inset 0 0 0 2px #fffbda2b;
+  color: #102b2d; font-weight: 800; font-size: calc(var(--size) * .48);
+  line-height: 1; user-select: none;
+}
+.player-avatar.color-1 { --tint: #a2e4e2; --base: #53abb7; }
+.player-avatar.color-2 { --tint: #ffd1a3; --base: #e97c61; }
+.player-avatar.color-3 { --tint: #dcdaff; --base: #a998df; }
+.player-avatar .glyph { width: 56%; height: 56%; }
+.player-avatar.vacant { border: 1px dashed #b3ded580; color: #acd2c3; background: #bae2d00a; box-shadow: none; }
+.app:has(.lobby-room) > main {
+  display: flex; align-items: flex-start;
+  max-width: 810px; padding: clamp(10px,2.2dvh,24px) max(14px,env(safe-area-inset-right))
+    max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+}
+.lobby-room {
+  --gap: clamp(10px,1.75dvh,18px);
+  display: grid; grid-template-columns: minmax(0,1fr); gap: var(--gap); width: 100%; margin: 0 auto;
+}
+.lobby-room .btn { min-height: 42px; padding: 7px 14px; font-size: 14px; }
+.room-head, .lan-panel {
+  position: relative; margin: 0; padding: 14px; border: 1px solid var(--brass); border-radius: 20px;
+  background: linear-gradient(115deg,#154845f5,#092e32f0); box-shadow: 0 6px 18px #021d2040;
+}
+.room-head, .room-actions, .room-actions > span, .room-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.room-head h2 { display: flex; flex-wrap: wrap; align-items: center; font-size: 14px; font-weight: 500; gap: 7px; margin: 0; }
+.room-head h2 > span { color: #daf2e6; }
+.room-head .copy-code { line-height: 1.3; background: transparent; padding: 3px 0; border: none; min-height: 44px; }
+.room-head .room-code { font-size: clamp(26px,7.5vw,34px); line-height: 1; letter-spacing: .08em; }
+.room-head .copy-code span:last-child { font-size: 12px; }
+.waiting-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #bcdace; line-height: 1.2; }
+.room-actions { min-height: 42px; padding-inline: 3px; color: #c5ded6; font-size: 14px; }
+.room-actions b { color: #ffdf98; font-size: 16px; font-variant-numeric: tabular-nums; }
+.room-actions i { width: 1px; height: 13px; background: #c7ddcd62; margin-inline: 5px; }
+.room-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
+.room-actions .glyph { color: var(--gold); }
+.seat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.seat-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-width: 0; min-height: clamp(115px,16dvh,144px); border: 1px solid #beebdb45;
+  background: linear-gradient(140deg,#165550,#0d393c); border-radius: 18px; padding: 12px 8px 7px;
+}
+.seat-card.empty { border-style: dashed; background: #032426ab; }
+.seat-card.me { border-color: #f0c578; background: linear-gradient(145deg,#1e6151,#103f3c); box-shadow: inset 0 0 18px #ffe1980e; }
+.seat-num, .seat-owner { position: absolute; top: 9px; left: 10px; font-size: 12px; color: #a6cec1; }
+.seat-owner { left: auto; right: 10px; color: var(--gold); }
+.seat-name {
+  display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; min-height: 22px;
+  font-size: clamp(15px,4.25vw,17px); font-weight: 700; line-height: 1.35;
+}
+.seat-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seat-name em { font-size: 11px; padding: 1px 4px; font-style: normal; border-radius: 5px; color: #ffe09a; background: #fdd78720; flex: none; }
+.empty .seat-name { font-weight: 400; font-size: 14px; color: #b0cdc6; }
+.seat-badges { display: flex; align-items: center; justify-content: center; gap: 6px; color: #b5d1c9; font-size: 13px; min-height: 24px; }
+.seat-badges .ready { color: #87f2bc; }
+.seat-badges .glyph { margin-right: 2px; }
+.seat-badges .disconnected { color: #ffb5a3; }
+.remove-bot, .qr-expand { cursor: pointer; border: 0; color: #ffdb98; font-size: 13px; background: transparent; padding: 0; }
+.remove-bot { margin-block: -7px; padding: 7px 5px; }
+.room-footer .btn-row { width: 100%; flex-wrap: nowrap; }
+.room-footer .btn-row .btn { min-height: 52px; flex: 1; font-size: 17px; }
+.room-footer .primary:disabled { color: #c2d4cb; background: #b6ded026; border-color: var(--line); opacity: .76; box-shadow: none; }
+.lan-panel { padding: 13px; border: 1px solid #b2dbd13d; }
+.lan-body { display: flex; gap: 16px; align-items: center; }
+.lan-qr {
+  width: clamp(100px,30vw,130px); aspect-ratio: 1; flex: none;
+  display: grid; place-items: center; padding: 0; background: white; color: #073638;
+  border: none; border-radius: 10px; overflow: hidden; cursor: zoom-in;
+}
+.lan-qr svg { display: block; width: 100%; height: auto; }
+.lan-qr-placeholder { font-size: 12px; }
+.invite-info { display: grid; gap: 5px; font-size: 14px; color: #c6e3d9; line-height: 1.5; }
+.invite-info h3 { color: var(--text); margin: 0; font-size: 17px; }
+.qr-expand { text-align: left; min-height: 32px; }
+.qr-detail { display: grid; justify-items: center; gap: 16px; }
+.qr-detail .lan-qr { width: min(100%,320px); cursor: default; }
+.narrow.center { display: grid; gap: 14px; }
+.narrow.center .btn-row { justify-content: center; }
+.narrow.center .btn-row button { flex: auto; }
+@media (min-width: 660px) {
+  .seat-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .seat-card { min-height: 160px; }
+  .room-head > div { display: flex; align-items: center; gap: 28px; }
+  .room-footer .btn-row { max-width: 440px; margin: auto; }
+  .lan-body { gap: 26px; justify-content: center; }
+}
+@media (max-width: 359px), (max-height: 710px) {
+  .app:has(.lobby-room) > main { padding: 5px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }
+  .lobby-room { --gap: 8px; }
+  .room-head { padding: 6px 11px; border-radius: 15px; }
+  .room-head h2 { gap: 6px; font-size: 13px; }
+  .room-head .copy-code { gap: 3px; min-height: 36px; }
+  .room-head .room-code { font-size: 24px; }
+  .waiting-link { font-size: 12px; }
+  .room-actions { font-size: 13px; min-height: 38px; }
+  .room-actions b { font-size: 14px; }
+  .room-actions i { margin-inline: 1px; }
+  .lobby-room .btn { min-height: 38px; padding: 6px 10px; font-size: 13px; }
+  .lobby-room .seat-grid { gap: 7px; }
+  .seat-card { border-radius: 14px; min-height: 92px; padding: 7px 7px 5px; gap: 1px; }
+  .seat-card .player-avatar { --size: 34px; }
+  .seat-owner, .seat-num { top: 7px; font-size: 11px; }
+  .seat-owner { right: 7px; }
+  .seat-num { left: 7px; }
+  .seat-badges { font-size: 12px; min-height: 20px; }
+  .room-footer .btn-row .btn { min-height: 44px; font-size: 16px; }
+  .lan-panel { padding: 8px; }
+  .lan-body { gap: 12px; }
+  .lan-qr { width: 88px; }
+  .invite-info { font-size: 12px; gap: 2px; }
+  .invite-info h3 { font-size: 15px; }
+  .qr-expand { min-height: 27px; }
+}

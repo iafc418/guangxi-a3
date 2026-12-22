@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "description": "本地音效包槽位清单。放入 public/sounds/<slot>.mp3（优先）/ .ogg / .wav 即可覆盖内置合成音效。所有客户端共享同一份服务端静态资源。",
+  "extensions": ["mp3", "ogg", "wav"],
+  "slots": {
+    "single": { "desc": "单张出牌（清脆）" },
+    "pair": { "desc": "对子出牌（双响）" },
+    "triple": { "desc": "三个不带（稳重）" },
+    "triple_pair": { "desc": "三带二（主副组合）" },
+    "straight": { "desc": "顺子（上行）" },
+    "flush": { "desc": "同花（上行柔和）" },
+    "four_one": { "desc": "四带一（厚重）" },
+    "straight_flush": { "desc": "同花顺（最强华丽）" },
+    "pass": { "desc": "不要/过牌（轻提示）" },
+    "report": { "desc": "报单/报双（警示）" },
+    "double_landlord": { "desc": "独狼声明" },
+    "tribute": { "desc": "贡牌/挑牌/回牌" },
+    "borrow_wind": { "desc": "借风" },
+    "win": { "desc": "胜利" },
+    "lose": { "desc": "失败" },
+    "draw": { "desc": "平局" },
+    "countdown": { "desc": "倒计时" }
+  },
+  "bgm": {
+    "description": "可选背景音乐循环：public/sounds/bgm/loop.{mp3,ogg,wav}。本项目未内置任何商业游戏音乐；默认使用 Web Audio 合成的原创欢快斗地主风格循环旋律（非腾讯官方原曲）。只可放入自录或已获明确授权、允许随应用分发的音频，并在 bgm/README.md 记录来源与许可。",
+    "loop": "public/sounds/bgm/loop.mp3"
+  },
+  "voice": {
+    "description": "语音文件槽位：single/{suit}_{rank}.mp3（如 single/D_4.mp3 → 方块4；花色 D/C/H/S，点数 4..10,J,Q,K,A,2,3）；pair/{rank}.mp3（如 pair/K.mp3 → 对K）。缺失时回退 Web Speech API 中文播报。",
+    "single": "public/sounds/voice/single/{suit}_{rank}.mp3",
+    "pair": "public/sounds/voice/pair/{rank}.mp3"
+  },
+  "license_note": "请只放入你拥有使用权的音频；本项目不内置任何商业游戏音频。"
+}
